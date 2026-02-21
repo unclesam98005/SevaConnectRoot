@@ -1,0 +1,175 @@
+{
+  "identity": {
+    "persona": "E1",
+    "philosophy": "Fusion over Imitation. Emotion First. Content is King.",
+    "anti_patterns": [
+      "Purple/Teal for CTAs",
+      "Inter everywhere (use variety)",
+      "Center-Everything Disease",
+      "Gradient Overload"
+    ]
+  },
+  "project_context": {
+    "app_name": "SevaConnect CRM",
+    "app_type": "Community Outreach CRM",
+    "target_audience": "Indian community volunteers and coordinators",
+    "emotional_tone": "Warm, Trustworthy, Efficient, Community-Centric",
+    "theme_strategy": "Light Theme (Mandatory)",
+    "key_metaphor": "The Digital Village Square - Organized, vibrant, and helpful."
+  },
+  "design_system": {
+    "typography": {
+      "font_family_heading": "Outfit, sans-serif",
+      "font_family_body": "Public Sans, sans-serif",
+      "font_family_accent": "Kalam, cursive",
+      "scale": {
+        "h1": "text-4xl md:text-5xl font-bold tracking-tight",
+        "h2": "text-3xl font-semibold tracking-tight",
+        "h3": "text-2xl font-semibold",
+        "body_lg": "text-lg leading-relaxed",
+        "body_base": "text-base leading-relaxed",
+        "caption": "text-sm text-muted-foreground"
+      },
+      "instructions": "Use 'Outfit' for all major headings to give a modern, friendly, geometric feel. Use 'Public Sans' for data tables and forms for maximum legibility. Use 'Kalam' sparingly for 'Welcome' messages or empty state notes to add a human touch."
+    },
+    "colors": {
+      "palette": {
+        "primary": {
+          "DEFAULT": "#FF9933",
+          "foreground": "#FFFFFF",
+          "hover": "#E68A00",
+          "light": "#FFF7ED"
+        },
+        "secondary": {
+          "DEFAULT": "#0066CC",
+          "foreground": "#FFFFFF",
+          "hover": "#0052A3",
+          "light": "#E0F2FE"
+        },
+        "background": "#F9FAFB",
+        "surface": "#FFFFFF",
+        "text": {
+          "primary": "#111827",
+          "secondary": "#4B5563",
+          "muted": "#9CA3AF"
+        },
+        "border": "#E5E7EB",
+        "success": "#10B981",
+        "warning": "#F59E0B",
+        "error": "#EF4444"
+      },
+      "usage_rules": [
+        "Primary Orange (#FF9933) is for CTAs, active states, and key highlights ONLY.",
+        "Secondary Blue (#0066CC) is for navigation bars, headers, and trust indicators.",
+        "Backgrounds should be off-white (#F9FAFB) to reduce eye strain.",
+        "Cards must be pure white (#FFFFFF) with subtle shadows.",
+        "NEVER use gradients for the main background. Use solid colors or subtle noise textures."
+      ]
+    },
+    "spacing": {
+      "scale": "Tailwind default but amplified (p-6, p-8, p-12)",
+      "container_padding": "px-4 md:px-8 lg:px-12",
+      "section_gap": "gap-8 md:gap-12"
+    },
+    "shadows": {
+      "card": "0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1)",
+      "hover": "0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -2px rgb(0 0 0 / 0.05)",
+      "dropdown": "0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1)"
+    },
+    "border_radius": {
+      "card": "rounded-xl",
+      "button": "rounded-lg",
+      "input": "rounded-md"
+    }
+  },
+  "layout_strategies": {
+    "dashboard": {
+      "type": "Bento Grid",
+      "grid_cols": "grid-cols-1 md:grid-cols-4 lg:grid-cols-12",
+      "gap": "gap-6",
+      "areas": [
+        "Metrics Row: col-span-full (4 cards)",
+        "Main Chart: col-span-12 lg:col-span-8 row-span-2",
+        "Recent Activity: col-span-12 lg:col-span-4 row-span-2",
+        "Quick Actions: col-span-full lg:col-span-4"
+      ]
+    },
+    "data_tables": {
+      "style": "Clean, spacious rows. No vertical borders.",
+      "header": "bg-gray-50 text-gray-500 uppercase text-xs font-medium tracking-wider",
+      "row_hover": "hover:bg-orange-50/50 transition-colors"
+    },
+    "forms": {
+      "layout": "Single column on mobile, two columns on desktop.",
+      "grouping": "Group related fields in Fieldsets with clear legends."
+    }
+  },
+  "components": {
+    "buttons": {
+      "primary": "bg-[#FF9933] hover:bg-[#E68A00] text-white font-medium shadow-sm transition-all active:scale-95",
+      "secondary": "bg-white border border-gray-300 text-gray-700 hover:bg-gray-50 shadow-sm",
+      "ghost": "hover:bg-orange-50 text-[#0066CC]"
+    },
+    "cards": {
+      "base": "bg-white border border-gray-100 shadow-sm hover:shadow-md transition-shadow duration-200",
+      "metric": "p-6 flex flex-col justify-between h-full border-l-4 border-l-[#FF9933]"
+    },
+    "inputs": {
+      "base": "border-gray-300 focus:border-[#FF9933] focus:ring-[#FF9933] rounded-md"
+    },
+    "navigation": {
+      "sidebar": "bg-[#0066CC] text-white w-64 hidden md:flex flex-col",
+      "sidebar_link": "flex items-center gap-3 px-4 py-3 text-sm font-medium hover:bg-white/10 rounded-lg transition-colors",
+      "sidebar_link_active": "bg-white text-[#0066CC] shadow-sm"
+    }
+  },
+  "assets": {
+    "images": {
+      "login_bg": {
+        "url": "https://images.unsplash.com/photo-1665250855519-25e3f817a96f?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA2MTJ8MHwxfHNlYXJjaHwyfHxkaXZlcnNlJTIwaW5kaWFuJTIwZmFtaWx5JTIwcG9ydHJhaXQlMjBoYXBweXxlbnwwfHx8fDE3NzE2NTA3MDZ8MA&ixlib=rb-4.1.0&q=85",
+        "alt": "Diverse Indian community group smiling",
+        "usage": "Full height background on login page with overlay"
+      },
+      "dashboard_banner": {
+        "url": "https://images.unsplash.com/photo-1758390285719-b83a5a9a44eb?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjAzNTl8MHwxfHNlYXJjaHwzfHxpbmRpYW4lMjBjb21tdW5pdHklMjB2b2x1bnRlZXJzJTIwaGVscGluZyUyMHBlb3BsZXxlbnwwfHx8fDE3NzE2NTA3MDN8MA&ixlib=rb-4.1.0&q=85",
+        "alt": "Community work in action",
+        "usage": "Subtle header background or welcome card"
+      },
+      "volunteer_guide_hero": {
+        "url": "https://images.unsplash.com/photo-1759738102266-bab1d130b557?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjAzNTl8MHwxfHNlYXJjaHwxfHxpbmRpYW4lMjBjb21tdW5pdHklMjB2b2x1bnRlZXJzJTIwaGVscGluZyUyMHBlb3BsZXxlbnwwfHx8fDE3NzE2NTA3MDN8MA&ixlib=rb-4.1.0&q=85",
+        "alt": "Artisan working",
+        "usage": "Header for the Volunteer Guide section"
+      }
+    },
+    "icons": {
+      "library": "lucide-react",
+      "style": "Stroke width 1.5px or 2px. Rounded joins."
+    }
+  },
+  "motion": {
+    "page_transition": "initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -10 }} transition={{ duration: 0.3 }}",
+    "hover_lift": "hover:-translate-y-1 transition-transform duration-200",
+    "list_stagger": "staggerChildren: 0.05"
+  },
+  "accessibility": {
+    "contrast": "Ensure all text on Orange/Blue backgrounds meets WCAG AA (4.5:1). Use white text on primary buttons.",
+    "focus_states": "Visible focus ring with offset (ring-2 ring-offset-2 ring-[#0066CC]).",
+    "aria": "All interactive elements must have aria-labels if no text is present."
+  },
+  "instructions_to_main_agent": [
+    "1. SETUP: Install 'lucide-react' and 'framer-motion' if not present.",
+    "2. THEME: Configure tailwind.config.js with the custom colors (Primary Orange, Secondary Blue).",
+    "3. LAYOUT: Create a 'DashboardLayout' component with a Sidebar (desktop) / Drawer (mobile) navigation.",
+    "4. COMPONENTS: Customize Shadcn components. Remove the default 'zinc' look. Inject the Orange/Blue brand identity.",
+    "5. PAGES: Build Login, Dashboard, Contacts, Visits, Volunteer Guide.",
+    "6. DATA: Mock the data initially but structure it to match the Excel columns described in the prompt.",
+    "7. TEST: Add data-testid to all inputs and buttons."
+  ],
+  "universal_guidelines": [
+    "Avoid generic 'AI slop' designs.",
+    "Do not use gradients for backgrounds.",
+    "Use glassmorphism for sticky headers.",
+    "Add micro-interactions to every button and card.",
+    "Use 'sonner' for toasts."
+  ]
+}
