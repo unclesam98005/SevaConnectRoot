@@ -296,7 +296,7 @@ async def create_contact(contact: ContactCreate, current_user: dict = Depends(ge
     await db.contacts.insert_one(contact_doc)
     
     # Return without _id
-    del contact_doc["_id"] if "_id" in contact_doc else None
+    contact_doc.pop("_id", None)
     return contact_doc
 
 @api_router.get("/contacts", response_model=List[ContactResponse])
@@ -399,7 +399,7 @@ async def create_visit(visit: VisitCreate, current_user: dict = Depends(get_curr
         }
     )
     
-    del visit_doc["_id"] if "_id" in visit_doc else None
+    visit_doc.pop("_id", None)
     return visit_doc
 
 @api_router.get("/visits", response_model=List[VisitResponse])
@@ -488,7 +488,7 @@ async def create_guide_item(item: VolunteerGuideItem, current_user: dict = Depen
         "created_at": datetime.now(timezone.utc).isoformat()
     }
     await db.volunteer_guide.insert_one(doc)
-    del doc["_id"] if "_id" in doc else None
+    doc.pop("_id", None)
     return doc
 
 @api_router.get("/volunteer-guide", response_model=List[VolunteerGuideResponse])
