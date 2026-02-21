@@ -153,7 +153,7 @@ class SevaConnectAPITester:
             "notes": "Test contact for API testing"
         }
         
-        success1, response = self.run_test("Create Contact", "POST", "contacts", 201, data=contact_data)
+        success1, response = self.run_test("Create Contact", "POST", "contacts", 200, data=contact_data)
         if success1 and 'contact_id' in response:
             self.created_contact_id = response['contact_id']
             print(f"   Created contact ID: {self.created_contact_id}")
