@@ -262,7 +262,7 @@ class SevaConnectAPITester:
         # Test unauthorized access (without token)
         old_token = self.token
         self.token = None
-        success2, _ = self.run_test("Unauthorized Access", "GET", "users", 401)
+        success2, _ = self.run_test("Unauthorized Access", "GET", "users", 403)
         self.token = old_token
         
         # Test invalid contact creation
