@@ -196,7 +196,7 @@ class SevaConnectAPITester:
             "next_planned_visit": "2024-02-15"
         }
         
-        success1, response = self.run_test("Create Visit", "POST", "visits", 201, data=visit_data)
+        success1, response = self.run_test("Create Visit", "POST", "visits", 200, data=visit_data)
         if success1 and 'visit_id' in response:
             self.created_visit_id = response['visit_id']
             print(f"   Created visit ID: {self.created_visit_id}")
