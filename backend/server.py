@@ -556,18 +556,27 @@ async def seed_data():
         "outcome_status": ["Completed", "Pending", "Visit Again", "Not interested", "DNC requested"]
     }
     
-    count = 0
+    # Fetch all existing guide items in one query (optimized)
+    existing_items = await db.volunteer_guide.find({}, {"_id": 0, "category": 1, "value": 1}).to_list(1000)
+    existing_set = {(item["category"], item["value"]) for item in existing_items}
+    
+    # Prepare batch insert
+    items_to_insert = []
     for category, values in categories.items():
         for value in values:
-            existing = await db.volunteer_guide.find_one({"category": category, "value": value})
-            if not existing:
-                await db.volunteer_guide.insert_one({
+            if (category, value) not in existing_set:
+                items_to_insert.append({
                     "id": str(uuid.uuid4()),
                     "category": category,
                     "value": value,
                     "created_at": datetime.now(timezone.utc).isoformat()
                 })
-                count += 1
+    
+    # Batch insert if there are items
+    if items_to_insert:
+        await db.volunteer_guide.insert_many(items_to_insert)
+    
+    count = len(items_to_insert)
     
     # Create default admin user if not exists
     admin = await db.users.find_one({"phone": "1234567890"})
